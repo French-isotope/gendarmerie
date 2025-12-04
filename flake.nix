@@ -66,19 +66,16 @@
     in
     {
       packages.x86_64-linux = {
-        js = gendarmerie.ghcjs.gendarmerie;
-        default = pkgs.haskellPackages.callCabal2nix "gendarmerie" ./. { };
+        default = gendarmerie.ghcjs.gendarmerie;
+        warp = pkgs.haskellPackages.callCabal2nix "gendarmerie" ./. { };
       };
       devShells.x86_64-linux = {
-        default = self.packages.x86_64-linux.default.env.overrideAttrs
+        default = self.packages.x86_64-linux.warp.env.overrideAttrs
           (old: {
             nativeBuildInputs = old.nativeBuildInputs ++ [
               pkgs.cabal-install
               pkgs.haskellPackages.haskell-language-server
             ];
-            shellHook = ''
-              export GIO_MODULE_DIR=${pkgs.glib-networking}/lib/gio/modules/
-            '';
           });
       };
     };

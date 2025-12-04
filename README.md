@@ -5,7 +5,7 @@ Repo pushed without much work so he can have a look, years ago.
 # Build
 
 ```
-nix build --impure .#js
+nix build --impure
 ```
 
 The resulting javascript application will be in `./result/bin/gendarmerie.jsexe/index.html`
@@ -17,10 +17,12 @@ The resulting javascript application will be in `./result/bin/gendarmerie.jsexe/
 ```
 $ nix develop
 $ cabal repl
-ghci> runUI
+ghci> debugUI
 ```
 
-(Note, it fails for now because it uses webkit gtk instead of warp for jsaddle, I'll investigate later)
+You can then open your browser (hint: firefox does not work because of a bug in jsaddle-warp, use chrome unfortunately) at `http://localhost:8080`.
+
+Kill the app with `C-c` and reload with `:reload`
 
 # Todo
 

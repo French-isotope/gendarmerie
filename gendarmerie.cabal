@@ -34,12 +34,16 @@ library
                      , bytestring
                      , reflex-dom
                      , reflex-dom-core
+
                      , jsaddle
                      , text
                      , file-embed
                      , random
                      , base64-bytestring
                      , random-shuffle
+  if !impl(ghcjs)
+    build-depends:
+                     jsaddle-warp
 --  if impl(ghcjs)
 --    ghc-options:    -dedupe
 --    cpp-options:    -DGHCJS_BROWSER

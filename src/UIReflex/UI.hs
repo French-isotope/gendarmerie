@@ -1,4 +1,5 @@
 {-# LANGUAGE ViewPatterns #-}
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE DataKinds #-}
 {-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE AllowAmbiguousTypes #-}
@@ -20,7 +21,7 @@ module UIReflex.UI (runUI) where
 
 import UIReflex.CSS
 
-import Reflex.Dom hiding (FireCommand)
+import Reflex.Dom.Core hiding (FireCommand, mainWidgetWithCss)
 import qualified Data.Text as Text
 import Control.Monad (void)
 import Data.Bool (bool)
@@ -41,6 +42,13 @@ import Data.ByteString (ByteString)
 import System.Random
 import Language.Haskell.TH.Syntax
 import System.Random.Shuffle
+import Reflex.Dom.Core (mainWidgetWithCss)
+import Language.Javascript.JSaddle.Types
+
+
+#ifndef ghcjs_HOST_OS
+import Language.Javascript.JSaddle.Warp (debug)
+#endif
 
 data Display = All | Quiz
   deriving Show
@@ -67,7 +75,7 @@ nextQuiz (QuizInfo l s rng) = case s of
       in QuizInfo l Ask rngB
 
 
-runUI :: IO ()
+runUI :: JSM ()
 runUI = mainWidgetWithCss css $ mdo
   eMode <- elClass "div" "nav" $ do
     displayAll <- button "All"
@@ -109,3 +117,5 @@ runUI = mainWidgetWithCss css $ mdo
     pure $ domEvent Click e
 
   pure ()
+
+debugUI = debug 8080 runUI
