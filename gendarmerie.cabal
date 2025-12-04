@@ -32,7 +32,6 @@ library
                      , reflex
                      , clay
                      , bytestring
-                     , reflex-dom
                      , reflex-dom-core
 
                      , jsaddle

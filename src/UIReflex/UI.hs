@@ -118,4 +118,6 @@ runUI = mainWidgetWithCss css $ mdo
 
   pure ()
 
+#ifndef ghcjs_HOST_OS
 debugUI = debug 8080 runUI
+#endif

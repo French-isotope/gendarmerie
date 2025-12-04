@@ -1,4 +1,4 @@
--- This module is only used for android compilation
+-- This module is only used for js compilation
 import UIReflex.UI
 
 main :: IO ()
