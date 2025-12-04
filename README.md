@@ -5,7 +5,7 @@ Pushed recently with some cleanup.
 # Build
 
 ```
-nix build --impure
+nix build
 ```
 
 The resulting javascript application will be in `./result/bin/gendarmerie.jsexe/index.html`
