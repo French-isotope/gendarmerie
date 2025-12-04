@@ -1,4 +1,4 @@
-Data where extracted using:
+Data were extracted using:
 
 ```
 wget -l 0 -r https://www.uniformesdefrance.com/gendarmerie-nationale-grades-galons.php

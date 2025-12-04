@@ -5,7 +5,26 @@ Repo pushed without much work so he can have a look, years ago.
 # Build
 
 ```
-nix-build -A android.gendarmerie
+nix build --impure .#js
 ```
 
-(Should be converted to flake one day, and actually, we can drop reflex platform and use ghc with javascript of web assembly backend)
+The resulting javascript application will be in `./result/bin/gendarmerie.jsexe/index.html`
+
+(This is ultra long, you may want to use the dev section below for interactive application rebuild)
+
+# Dev
+
+```
+$ nix develop
+$ cabal repl
+ghci> runUI
+```
+
+(Note, it fails for now because it uses webkit gtk instead of warp for jsaddle, I'll investigate later)
+
+# Todo
+
+- [X] Convert to flake
+- [ ] Use ghc builtin js/webasm backend
+- [ ] Fix the "dev" env to use warp
+- [ ] Upgrade to not deprecated libsoup

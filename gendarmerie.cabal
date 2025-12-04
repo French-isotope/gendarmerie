@@ -39,6 +39,7 @@ library
                      , file-embed
                      , random
                      , base64-bytestring
+                     , random-shuffle
 --  if impl(ghcjs)
 --    ghc-options:    -dedupe
 --    cpp-options:    -DGHCJS_BROWSER

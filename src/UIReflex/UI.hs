@@ -37,9 +37,10 @@ import Data.Foldable (for_)
 import Language.Haskell.TH
 import Data.Functor (($>))
 import Data.ByteString (ByteString)
-import Data.Random
+-- import Data.Random
 import System.Random
 import Language.Haskell.TH.Syntax
+import System.Random.Shuffle
 
 data Display = All | Quiz
   deriving Show
@@ -61,8 +62,9 @@ nextQuiz (QuizInfo l s rng) = case s of
   Answer -> case drop 1 l of
     l'@(_:_) -> QuizInfo l' Ask rng
     _ -> let
-      (l, rng') = sampleState (shuffle d) rng
-      in QuizInfo l Ask rng'
+      (rngA, rngB) = split rng
+      l = shuffle' d (length d) rngA
+      in QuizInfo l Ask rngB
 
 
 runUI :: IO ()
